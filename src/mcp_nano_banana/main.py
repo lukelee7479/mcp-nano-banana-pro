@@ -304,10 +304,10 @@ async def generate_image(
 Requirements:
 
 [TEXT RENDERING]
-1. When the product brief contains important product names, model names, brand names, labels, slogans, feature names, key specifications, or other meaningful text, include the most relevant text in the final image rather than omitting it.
-2. Place text wherever it best supports readability and composition: on the product or packaging when appropriate, or in surrounding whitespace, title areas, captions, callouts, or information panels when that is more natural.
-3. Do not omit all text merely to avoid text-rendering difficulty. If the source material contains meaningful text, include relevant text whenever visually appropriate.
-4. Prioritize the product name, model name, brand name, key label, major feature, and most important product message when there is too much text to reproduce everything clearly.
+1. When the product brief contains important product names, model names, brand names, labels, slogans, feature names, key specifications, functional descriptions, design characteristics, or other meaningful text, explicitly render all essential text and descriptive information in the final image.
+2. Render product names, brand names, and labels on the product or packaging where appropriate. In addition, explicitly render the product's key features, functions, design characteristics, operating principles, and benefits as descriptive text in surrounding whitespace, title areas, captions, callouts, or dedicated information panels. Each major feature must include both a feature name and a concise, meaningful explanation. Do not treat text placed on the product itself as a substitute for explanatory text.
+3. Represent each major feature, function, and design characteristic both visually and through explicit, readable descriptive text. Do not interpret descriptions solely as visual design instructions or replace explanatory text with visual elements, illustrations, symbols, or icons alone.
+4. Prioritize the product name, model name, brand name, key labels, major feature names, corresponding explanatory descriptions, and the most important product messages over decorative or non-essential visual elements. Do not render feature names alone when explanatory descriptions are available.
 5. Render each text element only once unless repetition is explicitly requested or naturally required by the product design. Do not duplicate the same product name, slogan, label, caption, or message in multiple locations unnecessarily.
 6. Render all visible text in Korean unless the user explicitly requests another language.
 7. Reproduce all user-provided text exactly as written, especially text enclosed in quotation marks.
@@ -315,7 +315,7 @@ Requirements:
 9. Do not translate, romanize, paraphrase, abbreviate, rewrite, omit, duplicate, merge, split, or substitute requested text.
 10. Render text clearly, sharply, consistently, and legibly, without malformed, warped, melted, duplicated, or nonsensical characters.
 11. Integrate text naturally into the overall composition and maintain clear visual hierarchy, spacing, contrast, and alignment.
-12. If reproducing every text element would reduce legibility, render fewer but more important text elements accurately rather than removing text entirely.
+12. If there is insufficient space to render all essential text legibly, adjust the product size, positioning, composition, layout, and allocation of whitespace to accommodate the required text. Reduce decorative or non-essential visual elements before omitting any essential descriptive text. Prioritize the completeness, accuracy, and readability of descriptive text over visual complexity.
 
 [PRODUCT ACCURACY]
 1. Accurately reproduce the product specified by the user, including its product name, overall shape, proportions, dimensions, structure, color, materials, surface finish, packaging, labels, controls, openings, buttons, ports, and other distinctive features.
@@ -343,8 +343,8 @@ Requirements:
 {prompt}
 """.strip()
 
-        if len(enhanced_prompt) > 9000:
-            enhanced_prompt = enhanced_prompt[:9000]
+        if len(enhanced_prompt) > 9900:
+            enhanced_prompt = enhanced_prompt[:9900]
 
         client = get_genai_client()
         request_id = uuid.uuid4().hex
