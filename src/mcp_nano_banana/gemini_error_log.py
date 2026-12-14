@@ -56,7 +56,7 @@ async def save_gemini_error_log(error, *, model, attempt, request_id):
         record = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "request_id": request_id,
-            "project_label": os.getenv("GCP_PROJECT_LABEL", "unknown"),
+            "project_label": os.getenv("NANOBANANA_API_KEY", "unknown").split("++", 2)[0].strip()[-8:] or "unknown",
             "operation": "generate_image",
             "model": model,
             "attempt": attempt,
